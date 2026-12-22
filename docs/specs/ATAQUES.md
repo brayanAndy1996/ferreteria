@@ -1,0 +1,15 @@
+# Catálogo de ataques
+
+Punto de partida para el adversario en las specs A. El paso 11 agrega cada ataque que funcionó y no estaba aquí.
+
+| Módulo | Ataques | Origen |
+| --- | --- | --- |
+| Separación entre ferreterías | Cambiar identificadores de otra ferretería en la ruta, el cuerpo y los filtros · Relacionar un registro propio con uno ajeno (vender un producto de otra ferretería) · Consulta sin ferretería definida: debe fallar, no devolver todo · Conexión reutilizada que conserva la ferretería anterior · Mensajes de error que revelan si algo ajeno existe | Inicial |
+| Acceso | Usuario desactivado con sesión abierta · Cajero que llama directo a una función de administrador · Administrador de un local que opera otro · Autorizar un descuento con una clave repetida o vencida · Adivinar contraseñas sin límite · Secretos en registros y errores | Inicial |
+| Cálculo | Cantidad cero, negativa o con más de tres decimales · Mitades exactas de céntimo · Suma de muchas líneas pequeñas contra el total · Equivalencia que no divide exacto (rollo de 30 m vendido por tercios) · Descuento de 0 %, 100 % y mayor que 100 % · Redondeo cuando el total ya termina en 0 y cuando es menor que S/ 0.10 · Pago mixto que deja S/ 0.00 en efectivo · Cambio de tasa de IGV a medianoche en Lima | Inicial |
+| Inventario | Dos ventas a la vez del último producto · Costo promedio cuando el stock es cero o negativo · Anular una venta después de una compra que cambió el costo · Traslado enviado y nunca recibido, o recibido dos veces · Conteo mientras se sigue vendiendo · Cambiar la equivalencia de una presentación con ventas ya hechas | Inicial |
+| Ventas | Enviar el total calculado por el cliente distinto al del servidor · Cobrar dos veces por doble clic o reintento · Anular dos veces · Devolver más de lo vendido · Precio que cambia mientras la venta está en espera · Cotización vencida convertida en venta | Inicial |
+| Caja | Abrir la misma caja en dos equipos en el mismo instante · Vender en un turno que otro acaba de cerrar · Liberar una caja cuyo celular aún tiene ventas sin enviar · Retirar más efectivo del que hay · Cierre con ventas pendientes de sincronizar | Inicial |
+| Sincronización | Reenviar el mismo lote dos veces, entero o en parte · Lotes que llegan en desorden · Corte de red justo después de guardar y antes de responder · Reloj del celular adelantado, atrasado o cambiado a mitad del turno · App cerrada a la fuerza durante una venta · Base local copiada a otro celular · Usuario desactivado mientras el equipo estaba sin internet · Celular con una versión antigua de la app | Inicial |
+| Archivos | Excel con fórmulas, macros, miles de filas vacías o entidades externas (XXE) · Exportación con textos que empiezan con `=`, `+`, `-` o `@` · Foto que no es una imagen o es enorme · Nombres con tildes, comillas y saltos de línea en la ticketera | Inicial |
+| Facturación (versión 2) | Certificado vencido o de otro RUC · Reintento que duplica un comprobante · Respuesta de SUNAT que no llega · Factura emitida por una ferretería del Nuevo RUS | Inicial |

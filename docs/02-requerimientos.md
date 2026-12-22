@@ -1,6 +1,6 @@
 # 02 · Requerimientos
 
-Estado: **borrador, espera la puerta 1** · 2026-12-22
+Estado: **aprobado en la puerta 1** · 2026-12-22 · Los casos de oro siguen siendo propuestos
 
 La numeración es por módulo, para poder agregar requerimientos sin renumerar. **V1** = piloto, **V2** = facturación, **D** = después.
 

@@ -1,6 +1,6 @@
 # 01 · Definiciones base
 
-Estado: **borrador, espera la puerta 1** · 2026-12-22
+Estado: **aprobado en la puerta 1** · 2026-12-22
 
 ## Qué es
 
@@ -57,7 +57,7 @@ Un sistema en la nube que se vende por suscripción a ferreterías del Perú. Ca
 - **RN-03** Cada línea se redondea al céntimo (medio céntimo sube). El total es la suma de las líneas.
 - **RN-04** La parte que se paga en efectivo se redondea hacia abajo a S/ 0.10. Los demás medios cobran el monto exacto. La diferencia queda registrada como redondeo.
 - **RN-05** El IGV se obtiene del total con la tasa vigente en la fecha de la venta. La tasa es un dato con fecha de inicio, no un valor fijo.
-- **RN-06** El costo es el promedio ponderado de las compras, con el flete repartido. *(Propuesta P-1.)*
+- **RN-06** El costo es el promedio ponderado de las compras, con el flete repartido.
 
 **Stock**
 
@@ -91,15 +91,13 @@ Un sistema en la nube que se vende por suscripción a ferreterías del Perú. Ca
 | 2026-12-22 | Precios con IGV incluido; venta sin stock con alerta; efectivo redondeado a favor del cliente |
 | 2026-12-22 | Se busca una ferretería real para el piloto antes de programar las ventas |
 | 2026-12-22 | Estilo visual aprobado: ver `docs/diseno/estilo.md` |
+| 2026-12-22 | Costo por promedio ponderado |
+| 2026-12-22 | En la versión 1, las ferreterías pagan la suscripción por Yape o transferencia y el operador registra el pago |
+| 2026-12-22 | Definiciones y requerimientos aprobados (puerta 1) |
 
 ## Preguntas abiertas
 
-| ID | Pregunta | Propuesta |
-| --- | --- | --- |
-| P-1 | ¿Cómo se calcula el costo de un producto? | Promedio ponderado |
-| P-2 | ¿Cómo pagan las ferreterías su suscripción en la versión 1? | Por Yape o transferencia, y el operador registra el pago. Cobro automático después |
-
-**Para un asesor tributario** (no bloquean la versión 1, salvo A-1 y A-2):
+Para un asesor tributario. A-1 y A-2 afectan a la versión 1; las demás, a la 2:
 
 - **A-1** Al calcular la ganancia, ¿se descuenta el IGV en todos los regímenes, salvo en el Nuevo RUS?
 - **A-2** ¿La nota de venta interna con la leyenda «No es comprobante de pago» es suficiente para el piloto?
