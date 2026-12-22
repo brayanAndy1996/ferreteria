@@ -3,7 +3,7 @@
 | Spec | Nivel | Estado | Tarea actual | Nota |
 | --- | --- | --- | --- | --- |
 | 001-montaje | D | hecha | — | CI en verde. Falta que el usuario pruebe en Windows |
-| 002-acceso-y-separacion | A | borrador | Paso 1 | El arquitecto escribe la spec |
+| 002-acceso-y-separacion | A | borrador | Paso 2 | Espera la aprobación del usuario |
 
 # Backlog
 
