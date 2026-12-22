@@ -1,6 +1,6 @@
 # 0001 · Separación entre ferreterías
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 

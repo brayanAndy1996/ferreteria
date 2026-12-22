@@ -56,28 +56,28 @@ Un sistema en la nube que se vende por suscripción a ferreterías del Perú. Ca
 - **RN-02** Los precios se registran con IGV incluido.
 - **RN-03** Cada línea se redondea al céntimo (medio céntimo sube). El total es la suma de las líneas.
 - **RN-04** La parte que se paga en efectivo se redondea hacia abajo a S/ 0.10. Los demás medios cobran el monto exacto. La diferencia queda registrada como redondeo.
-- **RN-05** El IGV se obtiene del total con la tasa vigente en la fecha de la venta. La tasa es un dato con fecha de inicio, no un valor fijo.
-- **RN-06** El costo es el promedio ponderado de las compras, con el flete repartido.
+- **RN-05** El IGV se obtiene de la suma de las líneas gravadas, con la tasa vigente en la fecha de la venta. Las líneas exoneradas o inafectas no llevan IGV. La tasa es un dato con fecha de inicio, no un valor fijo.
+- **RN-06** El costo es el promedio ponderado de las compras, con el flete repartido. Es uno solo por producto en toda la ferretería. Si no hay stock o es negativo, el costo pasa a ser el de la compra.
 
 **Stock**
 
 - **RN-07** El stock se guarda en la unidad base, con hasta tres decimales, y solo cambia mediante movimientos.
-- **RN-08** Se puede vender sin stock registrado, con alerta. Cada ferretería puede bloquearlo.
+- **RN-08** Se puede vender sin stock registrado, con alerta. Cada ferretería puede bloquearlo. Sin internet se usa el último stock conocido.
 - **RN-09** Un traslado descuenta del origen al enviarse y suma en el destino al recibirse.
 
 **Ventas y caja**
 
 - **RN-10** Una venta no se borra ni se edita. Se anula con motivo, y se revierten su stock y su cobro.
 - **RN-11** Una caja tiene un solo turno abierto y en un solo equipo a la vez.
-- **RN-12** La numeración es propia de cada caja y no se repite, aunque el equipo esté sin internet.
-- **RN-13** Todo descuento respeta el tope del rol. Si lo supera, otro usuario con permiso lo autoriza.
+- **RN-12** El número de la nota incluye caja, turno y correlativo (`C03-0042-000017`). No se repite, aunque el equipo esté sin internet.
+- **RN-13** Todo descuento respeta el tope del rol. Si lo supera, otro usuario con permiso lo autoriza desde su propio equipo. La autorización pide internet.
 - **RN-14** El día comercial usa la hora de Lima.
 
 **Régimen y suscripción**
 
 - **RN-15** El régimen se guarda con fecha de inicio. Lo ya vendido conserva el régimen que tenía.
 - **RN-16** Una ferretería del Nuevo RUS tiene un solo local, y el sistema avisa al acercarse a su límite anual de ingresos.
-- **RN-17** Con la suscripción vencida, la cuenta queda en solo lectura y puede exportar sus datos.
+- **RN-17** Con la suscripción vencida, la cuenta queda en solo lectura y puede exportar sus datos. Las ventas ya hechas en un celular se reciben igual.
 
 ## Decisiones del usuario
 
@@ -94,6 +94,9 @@ Un sistema en la nube que se vende por suscripción a ferreterías del Perú. Ca
 | 2026-12-22 | Costo por promedio ponderado |
 | 2026-12-22 | En la versión 1, las ferreterías pagan la suscripción por Yape o transferencia y el operador registra el pago |
 | 2026-12-22 | Definiciones y requerimientos aprobados (puerta 1) |
+| 2026-12-22 | Arquitectura, diez ADR y correcciones a las reglas aprobados (puerta 2) |
+| 2026-12-22 | Sin internet se vende, se cobra, se registran movimientos de caja y se anota el cierre. Lo demás pide conexión |
+| 2026-12-22 | En la web se imprime con el navegador. Respaldo diario durante el piloto |
 
 ## Preguntas abiertas
 
@@ -105,3 +108,4 @@ Para un asesor tributario. A-1 y A-2 afectan a la versión 1; las demás, a la 2
 - **A-4** Sin internet, ¿se puede entregar el ticket y firmar el comprobante al reconectarse?
 - **A-5** ¿El redondeo en efectivo cambia el monto del comprobante?
 - **A-6** ¿Qué productos de ferretería están sujetos a percepción o detracción?
+- **A-7** ¿Qué exige la ley de datos personales si el servidor está fuera del Perú?

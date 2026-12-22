@@ -1,6 +1,6 @@
 # 0003 · Venta sin internet y sincronización
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 

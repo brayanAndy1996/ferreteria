@@ -1,6 +1,6 @@
 # 03 · Arquitectura
 
-Estado: **borrador, espera la puerta 2** · 2026-12-22
+Estado: **aprobado en la puerta 2** · 2026-12-22
 
 ## 1. Riesgo del dominio
 
@@ -225,9 +225,9 @@ Son pruebas cortas, dentro de la spec 001 o justo después de ella, antes de con
 - SQLite busca sin tildes entre 10,000 productos en menos de 1 ms en un servidor. Falta medirlo en un celular barato.
 - clippy rechaza `f64`, las operaciones con flotantes y la hora del sistema con la configuración propuesta.
 
-## 8. Correcciones propuestas a lo aprobado
+## 8. Correcciones a los documentos 01 y 02
 
-Se aplican a los documentos 01 y 02 si se aprueba la puerta 2.
+Aprobadas en la puerta 2 y ya aplicadas.
 
 | Regla | Hoy | Propuesta |
 | --- | --- | --- |

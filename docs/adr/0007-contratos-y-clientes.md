@@ -1,6 +1,6 @@
 # 0007 · Contratos y clientes generados
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 

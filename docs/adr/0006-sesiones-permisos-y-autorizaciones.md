@@ -1,6 +1,6 @@
 # 0006 · Sesiones, permisos y autorizaciones
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 

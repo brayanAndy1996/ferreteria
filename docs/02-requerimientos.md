@@ -25,7 +25,7 @@ La numeración es por módulo, para poder agregar requerimientos sin renumerar. 
 | RF-201 | Ingresar con usuario y contraseña, y recuperar el acceso | V1 |
 | RF-202 | Asignar un rol a cada usuario y los locales donde trabaja | V1 |
 | RF-203 | Limitar por rol la vista de costos y márgenes, las anulaciones y los descuentos | V1 |
-| RF-204 | Desactivar un usuario y cerrar de inmediato sus sesiones | V1 |
+| RF-204 | Desactivar un usuario y cerrar de inmediato sus sesiones. Un celular sin internet se bloquea al reconectarse y opera como máximo 72 horas sin contacto | V1 |
 | RF-205 | Registrar quién cambió un precio, anuló una venta o ajustó stock, y cuándo | V1 |
 
 ## 3. Productos y precios
@@ -83,7 +83,7 @@ La numeración es por módulo, para poder agregar requerimientos sin renumerar. 
 
 | ID | Requerimiento | V |
 | --- | --- | --- |
-| RF-601 | Abrir caja con un efectivo inicial, desde la web o la app | V1 |
+| RF-601 | Abrir caja con un efectivo inicial, desde la web o la app. Pide internet un momento | V1 |
 | RF-602 | Impedir que una caja se abra en dos equipos a la vez | V1 |
 | RF-603 | Registrar ingresos, gastos menores y retiros con su motivo | V1 |
 | RF-604 | Cerrar caja con arqueo por medio de pago y mostrar las diferencias | V1 |
@@ -170,7 +170,7 @@ Las metas son propuestas y se confirman con la arquitectura.
 | CO-02 | 37.5 m de cable a S/ 2.50, 0.75 kg de clavos a S/ 8.00 y una wincha a S/ 18.50. Paga en efectivo con S/ 120.00 | Suma S/ 118.25; cobra S/ 118.20; redondeo S/ 0.05; vuelto S/ 1.80 |
 | CO-03 | La misma venta, pagada con Yape | Cobra S/ 118.25, sin redondeo |
 | CO-04 | La misma venta: S/ 50.00 por Yape y el resto en efectivo, con S/ 70.00 | Efectivo S/ 68.20; redondeo S/ 0.05; vuelto S/ 1.80 |
-| CO-05 | IGV incluido en S/ 118.25, con tasa de 18 % | Base S/ 100.21; IGV S/ 18.04 |
+| CO-05 | IGV incluido en S/ 118.25, con todas las líneas gravadas y tasa de 18 % | Base S/ 100.21; IGV S/ 18.04 |
 | CO-06 | Se anula la venta de CO-02 en el mismo turno | Vuelven 37.5 m, 0.75 kg y 1 wincha; salen S/ 118.20 de la caja; la venta queda visible como anulada |
 | CO-07 | Turno con S/ 200.00 iniciales, los cobros en efectivo de CO-02 y CO-04, un retiro de S/ 100.00 y un gasto de S/ 15.50. Se cuentan S/ 270.00 | Esperado S/ 270.90; faltan S/ 0.90 |
 | CO-08 | Queda 1 wincha. Dos celulares sin internet venden una cada uno | Se conservan ambas ventas; stock −1; una alerta |

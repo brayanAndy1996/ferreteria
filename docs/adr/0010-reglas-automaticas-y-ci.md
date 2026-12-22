@@ -1,6 +1,6 @@
 # 0010 · Reglas automáticas y CI
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 

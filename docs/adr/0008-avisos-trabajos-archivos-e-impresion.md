@@ -1,6 +1,6 @@
 # 0008 · Avisos al instante, trabajos, archivos e impresión
 
-Estado: **propuesto** · 2026-12-22
+Estado: **aprobado** · 2026-12-22
 
 ## Contexto
 
