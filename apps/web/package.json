@@ -1,0 +1,43 @@
+{
+  "name": "ferreteria-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "generar": "orval",
+    "generar:comprobar": "node herramientas/comprobar-cliente.mjs",
+    "tipos": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "lint": "eslint . --max-warnings 0",
+    "prueba": "vitest run --passWithNoTests",
+    "build": "vite build",
+    "revisar": "npm run generar:comprobar && npm run tipos && npm run lint && npm run prueba && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@tanstack/react-query": "5.108.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
+    "orval": "8.55.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

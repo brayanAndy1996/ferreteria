@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": ["node"],
+    // Los tipos de orval piden paquetes opcionales que no se usan; no es código nuestro.
+    "skipLibCheck": true
+  },
+  "include": ["vite.config.ts", "orval.config.ts"]
+}

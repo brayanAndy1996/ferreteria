@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--letra);
+  font-size: var(--texto-producto);
+  line-height: 1.5;
+  color: var(--tinta);
+  background:
+    radial-gradient(circle at 100% 0, var(--luz) 0, transparent min(70vw, 620px)),
+    linear-gradient(var(--fondo-inicio), var(--fondo-fin));
+  background-attachment: fixed;
+}
+
+h1,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.pantalla {
+  display: grid;
+  align-content: center;
+  gap: var(--espacio-3);
+  width: min(100%, var(--ancho-contenido));
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--espacio-3) var(--espacio-2);
+}
+
+.encabezado h1 {
+  font-size: var(--texto-titulo);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.encabezado p {
+  color: var(--gris);
+  font-size: var(--texto-seccion);
+  font-weight: 500;
+}
+
+.tarjeta {
+  display: grid;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  background: var(--tarjeta);
+  border-radius: var(--radio-panel);
+  box-shadow: var(--sombra);
+}
+
+.pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--tactil);
+  padding: var(--espacio-1) var(--espacio-2);
+  border-radius: var(--radio-pildora);
+  background: var(--hueso);
+  font-weight: 600;
+}
+
+.pildora[data-estado='en_linea'] {
+  background: var(--amarillo);
+}
+
+.pildora[data-estado='sin_base'],
+.pildora[data-estado='sin_conexion'] {
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+}
+
+.punto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+/* El anillo vacío distingue la falta de conexión sin depender del color. */
+.pildora[data-estado='sin_conexion'] .punto {
+  background: transparent;
+  border: 2px solid currentcolor;
+}
+
+.detalle {
+  margin-top: var(--espacio-2);
+  color: var(--gris);
+  font-size: var(--texto-detalle);
+}
+
+.dato {
+  padding: var(--espacio-2) var(--espacio-3);
+  background: var(--arena);
+  border-radius: var(--radio-tarjeta);
+}
+
+.dato dt {
+  color: var(--gris);
+  font-size: var(--texto-detalle);
+}
+
+.dato dd {
+  font-size: var(--texto-seccion);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.boton {
+  min-height: var(--tactil);
+  padding-inline: var(--espacio-3);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: var(--tinta);
+  color: var(--fondo-fin);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .pantalla {
+    grid-template-columns: 1fr 480px;
+    align-items: center;
+    gap: var(--espacio-4);
+    padding-inline: var(--espacio-4);
+  }
+}

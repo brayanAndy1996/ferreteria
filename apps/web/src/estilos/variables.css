@@ -1,0 +1,44 @@
+/* Valores de docs/diseno/estilo.md. El amarillo nunca es texto sobre fondo claro. */
+:root {
+  --amarillo: #ffcb2e;
+  --total-inicio: #ffd95a;
+  --total-fin: #ffc21a;
+  --tinta: #14161b;
+  --luz: #ffe48c;
+  --fondo-inicio: #fff5d2;
+  --fondo-fin: #ffffff;
+  --arena: #fbf3d9;
+  --hueso: #f6f1e2;
+  --gris: #5c584c;
+  --aviso-texto: #8a3b00;
+  --aviso-fondo: #ffe1c7;
+  --tarjeta: #ffffff;
+
+  --letra: 'Manrope Variable', system-ui, sans-serif;
+  --texto-total: 44px;
+  --texto-titulo: 34px;
+  --texto-seccion: 19px;
+  --texto-producto: 15px;
+  --texto-detalle: 14px;
+
+  --radio-tarjeta: 26px;
+  --radio-panel: 32px;
+  --radio-pildora: 999px;
+
+  --tactil: 48px;
+  --espacio-1: 8px;
+  --espacio-2: 16px;
+  --espacio-3: 24px;
+  --espacio-4: 48px;
+  --ancho-contenido: 1040px;
+  --sombra: 0 18px 48px rgb(138 108 0 / 12%);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --texto-titulo: 46px;
+    --texto-seccion: 21px;
+    --texto-producto: 16px;
+    --espacio-3: 32px;
+  }
+}
