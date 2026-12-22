@@ -1,6 +1,6 @@
 # 002 · Acceso y separación
 
-Nivel: A · Estado: borrador · Requerimientos: RF-201 a 205, RNF-01, RNF-06
+Nivel: A · Estado: aprobada · Requerimientos: RF-201 a 205, RNF-01, RNF-06
 
 ## Objetivo
 
@@ -106,19 +106,11 @@ CO-10 (CA-4).
 
 ## Preguntas abiertas
 
-La spec asume la opción **a**.
-
-1. **¿Con qué datos ingresa cada persona?**
-   - **a) RUC, usuario y contraseña, como la Clave SOL (recomendada).** El navegador recuerda el RUC; nadie necesita correo.
-   - b) Correo y contraseña: cada cajero necesita un correo.
-2. **¿Cómo recupera el acceso quien olvidó su contraseña?**
-   - **a) Con un enlace por WhatsApp (recomendada).** Lo da el dueño o administrador; al dueño se lo das tú, tras llamarlo a su teléfono conocido. No contratas nada.
-   - b) Con un correo automático: no depende de nadie; exige contratar servicio y dominio ya.
-   - c) Con una contraseña temporal: simple, pero otra persona la conoce.
-3. **¿El administrador puede crear usuarios?**
-   - **a) Sí, solo cajeros, vendedores y almaceneros de sus locales (recomendada).**
-   - b) No, solo el dueño.
+Ninguna.
 
 ## Decisiones del usuario
 
-Ninguna todavía.
+- 2026-12-22: spec aprobada, con sus valores.
+- 2026-12-22: se ingresa con RUC, usuario y contraseña. El navegador recuerda el RUC.
+- 2026-12-22: el acceso se recupera con un enlace que da el dueño o el administrador, por ejemplo por WhatsApp; al dueño se lo da el operador. Sin servicio de correos por ahora.
+- 2026-12-22: el administrador crea y gestiona solo cajeros, vendedores y almaceneros de sus locales.
