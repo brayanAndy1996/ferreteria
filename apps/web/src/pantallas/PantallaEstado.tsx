@@ -17,7 +17,7 @@ const VISTAS = {
   },
   sin_conexion: {
     titulo: 'Sin conexión con el servidor',
-    detalle: 'Revisa tu internet. Si funciona, espera un momento y vuelve a comprobar; luego vuelve a comprobar.',
+    detalle: 'Revisa tu internet. Si funciona, espera un momento y vuelve a comprobar.',
   },
 } as const;
 
