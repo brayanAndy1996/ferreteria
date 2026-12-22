@@ -2,7 +2,7 @@
 
 | Spec | Nivel | Estado | Tarea actual | Nota |
 | --- | --- | --- | --- | --- |
-| 001-montaje | D | en curso | T6 y T7 | Puertas 1 y 2 aprobadas el 2026-12-22 |
+| 001-montaje | D | hecha | — | CI en verde. Falta que el usuario pruebe en Windows |
 
 # Backlog propuesto
 

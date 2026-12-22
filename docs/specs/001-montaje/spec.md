@@ -1,6 +1,6 @@
 # 001 · Montaje de la fábrica
 
-Nivel: D · Estado: en curso · Requerimientos: RNF-06, RNF-07
+Nivel: D · Estado: hecha · Requerimientos: RNF-06, RNF-07
 
 ## Objetivo
 

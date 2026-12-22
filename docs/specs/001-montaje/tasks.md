@@ -7,8 +7,8 @@
 | T3 | frontend | Sonnet · medium | T2 | — | — | ∥ | hecha |
 | T4 | movil | Sonnet · medium | T2 | — | — | ∥ | hecha |
 | T5 | tester | Sonnet · medium | T2 | — | — | ∥ | hecha |
-| T6 | devops | Sonnet · medium | T2, T3, T4 | — | — | — | en curso |
-| T7 | tester | Sonnet · medium | T6 | — | — | — | en curso |
+| T6 | devops | Sonnet · medium | T2, T3, T4 | — | — | — | hecha |
+| T7 | tester | Sonnet · medium | T6 | — | — | — | hecha |
 
 ### T1 · Fábrica
 
