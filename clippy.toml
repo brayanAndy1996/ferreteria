@@ -1,0 +1,12 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+disallowed-types = [
+  { path = "f32", reason = "dinero y cantidades son enteros (ADR 0002)" },
+  { path = "f64", reason = "dinero y cantidades son enteros (ADR 0002)" },
+]
+
+disallowed-methods = [
+  { path = "std::time::SystemTime::now", reason = "usa el reloj de plataforma: la hora sale de un solo lugar" },
+]

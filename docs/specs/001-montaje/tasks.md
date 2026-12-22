@@ -3,10 +3,10 @@
 | ID | Rol | Modelo · esfuerzo | Depende de | TDD | ADV | ∥ | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | arquitecto | Opus · high | — | — | — | — | hecha |
-| T2 | backend | Sonnet · medium | T1 | — | — | — | en curso |
-| T3 | frontend | Sonnet · medium | T2 | — | — | ∥ | pendiente |
-| T4 | movil | Sonnet · medium | T2 | — | — | ∥ | pendiente |
-| T5 | tester | Sonnet · medium | T2 | — | — | ∥ | pendiente |
+| T2 | backend | Sonnet · medium | T1 | — | — | — | hecha |
+| T3 | frontend | Sonnet · medium | T2 | — | — | ∥ | en curso |
+| T4 | movil | Sonnet · medium | T2 | — | — | ∥ | en curso |
+| T5 | tester | Sonnet · medium | T2 | — | — | ∥ | en curso |
 | T6 | devops | Sonnet · medium | T2, T3, T4 | — | — | — | pendiente |
 | T7 | tester | Sonnet · medium | T6 | — | — | — | pendiente |
 
@@ -48,5 +48,5 @@ Hecho cuando: CA-1 y CA-6 se cumplen y el CI queda en verde. Se usa Sonnet porqu
 ### T7 · Verificación
 
 Contexto: esta spec y el repositorio.
-Hacer: comprobar cada criterio y anotar la evidencia en `resultados.md`.
+Hacer: escribir las pruebas de las pantallas de web y app; comprobar cada criterio y anotar la evidencia en `resultados.md`.
 Hecho cuando: CA-1 a CA-9 tienen comando y resultado.
