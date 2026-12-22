@@ -1,0 +1,12 @@
+/target/
+node_modules/
+dist/
+.dart_tool/
+build/
+*.log
+.env
+.env.*
+!.env.ejemplo
+.claude/settings.local.json
+.idea/
+.vscode/
