@@ -3,10 +3,11 @@
 | Spec | Nivel | Estado | Tarea actual | Nota |
 | --- | --- | --- | --- | --- |
 | 001-montaje | D | hecha | — | CI en verde. Falta que el usuario pruebe en Windows |
+| 002-acceso-y-separacion | A | borrador | Paso 1 | El arquitecto escribe la spec |
 
-# Backlog propuesto
+# Backlog
 
-Espera la puerta 3. Cada spec se especifica y se aprueba cuando le toca.
+Aprobado en la puerta 3 el 2026-12-22. Cada spec se especifica y se aprueba cuando le toca.
 
 ## Hito 1 · Se puede vender en la web
 
