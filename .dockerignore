@@ -1,0 +1,10 @@
+# Solo para que las imágenes reciban el código y nada generado.
+.git
+**/target
+**/node_modules
+**/build
+**/dist
+**/.dart_tool
+**/.gradle
+**/.env
+**/.env.*

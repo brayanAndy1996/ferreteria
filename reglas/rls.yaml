@@ -1,0 +1,18 @@
+# SQL con expresiones regulares: semgrep no tiene analizador de SQL.
+rules:
+  - id: rls-desactivado
+    languages: [regex]
+    severity: ERROR
+    message: No desactives la seguridad por filas ni quites su forzado (ADR 0001).
+    paths:
+      include: ["/migraciones/**/*.sql", "/despliegue/**/*.sql"]
+    # Se saltan las líneas que empiezan como comentario.
+    pattern-regex: (?im)^(?![ \t]*--).*?\b(?:DISABLE|NO\s+FORCE)\s+ROW\s+LEVEL\s+SECURITY\b
+  - id: usuario-con-privilegios
+    languages: [regex]
+    severity: ERROR
+    message: Ningún usuario recibe BYPASSRLS ni SUPERUSER (ADR 0001).
+    paths:
+      include: ["/migraciones/**/*.sql", "/despliegue/**/*.sql"]
+    # `NOBYPASSRLS` y `NOSUPERUSER` no coinciden: no hay límite de palabra tras «NO».
+    pattern-regex: (?im)^(?![ \t]*--).*?\b(?:BYPASSRLS|SUPERUSER)\b

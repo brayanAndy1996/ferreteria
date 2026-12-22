@@ -1,0 +1,20 @@
+# La app no habla con la red desde Dart: eso lo hace el núcleo en Rust.
+rules:
+  - id: red-desde-dart
+    languages: [dart]
+    severity: ERROR
+    message: La red pasa por el núcleo en Rust, no por Dart (docs/03-arquitectura.md).
+    paths:
+      include: ["/apps/movil_caja/lib/**"]
+    pattern-either:
+      - pattern: HttpClient(...)
+      - pattern: WebSocket.connect(...)
+  # Los `import` van por expresión regular: el analizador de Dart de semgrep no
+  # empareja una importación con `as` o `show`.
+  - id: red-desde-dart-importacion
+    languages: [regex]
+    severity: ERROR
+    message: No importes clientes de red en Dart; la red pasa por el núcleo en Rust.
+    paths:
+      include: ["/apps/movil_caja/lib/**/*.dart"]
+    pattern-regex: (?m)^\s*(?:import|export)\s+['"]package:(?:http|dio)/

@@ -1,0 +1,13 @@
+# Una ruta registrada con `.route(` no entra al contrato y queda sin permiso declarado.
+rules:
+  - id: ruta-fuera-del-contrato
+    languages: [rust]
+    severity: ERROR
+    message: >-
+      Registra la ruta con `.routes(routes!(...))`: con `.route(` no entra al contrato
+      ni declara su permiso.
+    paths:
+      include: ["/apps/api/src/**"]
+    pattern-either:
+      - pattern: $X.route($...ARGS)
+      - pattern: $X.route_service($...ARGS)

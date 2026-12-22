@@ -1,0 +1,82 @@
+# Entorno de la PC: docker compose -f despliegue/local/compose.yaml up --build
+# Las claves de este archivo son de juguete y solo sirven aquí; el VPS usa las suyas.
+name: ferreteria
+
+services:
+  base:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_DB: ferreteria
+      POSTGRES_PASSWORD: local_superusuario
+      CLAVE_MIGRADOR: local_migrador
+      CLAVE_APP: local_app
+      CLAVE_OPERADOR: local_operador
+    ports:
+      # 5433 para no chocar con un PostgreSQL ya instalado en la PC.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Desde PostgreSQL 18 el volumen va aquí y no en .../data.
+      - datos_base:/var/lib/postgresql
+      - ../base:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Por TCP: mientras se inicializa, PostgreSQL solo atiende por su socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "migrador", "-d", "ferreteria"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  migrar:
+    image: ferreteria-api:local
+    build:
+      context: ../..
+      dockerfile: despliegue/imagenes/api.Dockerfile
+    command: ["migrar"]
+    environment:
+      BASE_URL_BD: postgres://migrador:local_migrador@base:5432/ferreteria
+    depends_on:
+      base:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    image: ferreteria-api:local
+    # La construye «migrar»; no existe en ningún registro.
+    pull_policy: never
+    environment:
+      BASE_URL_BD: postgres://app:local_app@base:5432/ferreteria
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+    healthcheck:
+      # La imagen no trae curl: bash basta para preguntar por la salud.
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/3000 && printf 'GET /v1/salud HTTP/1.0\r\n\r\n' >&3 && head -n1 <&3 | grep -q ' 200 '
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    image: ferreteria-web:local
+    build:
+      context: ../..
+      dockerfile: despliegue/imagenes/web.Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/v1/salud"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  datos_base:

@@ -1,0 +1,7 @@
+# Reemplaza la lista por defecto de semgrep, que además omite las pruebas.
+.git/
+target/
+node_modules/
+dist/
+build/
+.dart_tool/

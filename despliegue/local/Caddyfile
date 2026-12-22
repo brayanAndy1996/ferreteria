@@ -1,0 +1,20 @@
+# Solo para la PC: sin HTTPS. El VPS tendrá su propio archivo.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+
+	handle /v1/* {
+		reverse_proxy api:3000
+	}
+
+	# La web es de una sola página: toda ruta desconocida entrega index.html.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,288 @@
+# CI de dos niveles (ADR 0010). La única comprobación obligatoria es «ci».
+name: CI
+
+on:
+  push:
+    # Solo documentación no dispara nada.
+    paths-ignore: ["docs/**", "**/*.md"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # En main cada ejecución tiene su grupo: ninguna se cancela ni queda descartada en espera.
+  group: ci-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  NODE_VERSION: "22.22.2"
+  FLUTTER_VERSION: "3.50.4"
+  RAMA_PRINCIPAL: ${{ github.event.repository.default_branch }}
+
+jobs:
+  cambios:
+    name: Qué cambió
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.revisar.outputs.rust }}
+      web: ${{ steps.revisar.outputs.web }}
+      movil: ${{ steps.revisar.outputs.movil }}
+      apk: ${{ steps.revisar.outputs.apk }}
+      compose: ${{ steps.revisar.outputs.compose }}
+      nivel2: ${{ github.event_name != 'push' || github.ref_name == github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: revisar
+        env:
+          EVENTO: ${{ github.event_name }}
+          RAMA: ${{ github.ref_name }}
+          ANTES: ${{ github.event.before }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Sin una base de comparación segura, «desde» queda vacío y corre todo.
+          desde=""
+          if [ "$EVENTO" = pull_request ]; then
+            desde="$BASE_PR"
+          elif [ "$EVENTO" = push ] && git cat-file -e "$ANTES^{commit}" 2>/dev/null \
+               && git merge-base --is-ancestor "$ANTES" HEAD; then
+            if [ "$RAMA" = main ]; then
+              desde="$ANTES"
+            elif [ "$RAMA" != "$RAMA_PRINCIPAL" ]; then
+              # Toda la rama: una ejecución cancelada no deja cambios sin revisar.
+              desde=$(git merge-base "origin/$RAMA_PRINCIPAL" HEAD || true)
+            fi
+          fi
+
+          todo=true
+          if [ -n "$desde" ] && archivos=$(git diff --name-only --no-renames "$desde"...HEAD); then
+            todo=false
+            echo "$archivos"
+            if grep -q '^\.github/' <<<"$archivos"; then todo=true; fi
+          fi
+
+          marcar() {
+            if [ "$todo" = true ] || grep -qE "$2" <<<"$archivos"; then v=true; else v=false; fi
+            echo "$1=$v" | tee -a "$GITHUB_OUTPUT"
+          }
+          comun_rust='^(crates/|Cargo\.(toml|lock)$|rust-toolchain\.toml$)'
+          marcar rust "$comun_rust|^(apps/api/|apps/movil_caja/rust/|migraciones/|\.sqlx/|clippy\.toml$)"
+          marcar web '^(apps/web/|apps/api/openapi\.json$)'
+          marcar movil '^apps/movil_caja/'
+          marcar apk "$comun_rust|^apps/movil_caja/"
+          marcar compose "$comun_rust|^(apps/api/|apps/web/|apps/movil_caja/rust/|migraciones/|despliegue/|\.dockerignore$)"
+
+  # ---- Nivel 1 ----
+
+  reglas:
+    name: Reglas y secretos
+    needs: cambios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Límites por rol
+        run: node --test ".claude/hooks/*.test.mjs"
+      - name: Instalar semgrep
+        run: pipx install semgrep==1.190.0
+      - name: Probar las reglas
+        run: semgrep --test --metrics=off --disable-version-check --config reglas reglas
+      - name: Aplicar las reglas
+        run: semgrep scan --metrics=off --disable-version-check --error --config reglas .
+      - name: Buscar secretos en toda la historia
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --no-banner --redact
+
+  rust:
+    name: Rust
+    needs: cambios
+    if: needs.cambios.outputs.rust == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18.7-trixie
+        env:
+          POSTGRES_PASSWORD: solo_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      # Superusuario: las pruebas crean una base por caso y cambian usuarios.
+      DATABASE_URL: postgres://postgres:solo_ci@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Instalar Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        with:
+          tool: cargo-nextest@0.9.154
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo nextest run --workspace --locked
+      - name: El contrato está al día
+        run: |
+          cargo run --locked --package api --bin generar_contrato
+          git diff --exit-code -- apps/api/openapi.json
+
+  web:
+    name: Web
+    needs: cambios
+    if: needs.cambios.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run revisar
+
+  movil:
+    name: App (análisis y pruebas)
+    needs: cambios
+    if: needs.cambios.outputs.movil == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/movil_caja
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+
+  # ---- Nivel 2 ----
+
+  apk:
+    name: APK de depuración
+    needs: cambios
+    if: needs.cambios.outputs.nivel2 == 'true' && needs.cambios.outputs.apk == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21.0.11+10"
+          cache: gradle
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Instalar Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Construir
+        working-directory: apps/movil_caja
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build apk --debug
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: movil_caja-depuracion
+          path: apps/movil_caja/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+          if-no-files-found: error
+
+  puente:
+    name: Puente de Flutter al día
+    needs: cambios
+    if: needs.cambios.outputs.nivel2 == 'true' && needs.cambios.outputs.apk == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Instalar Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        with:
+          tool: cargo-expand@1.0.130
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: generador
+        with:
+          path: ~/generador
+          key: generador-${{ runner.os }}-frb-2.13.0
+      - name: Instalar el generador del puente
+        if: steps.generador.outputs.cache-hit != 'true'
+        run: cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked --root ~/generador
+      - name: Generar y comparar
+        working-directory: apps/movil_caja
+        run: |
+          flutter pub get --enforce-lockfile
+          ~/generador/bin/flutter_rust_bridge_codegen generate
+          cambios=$(git status --porcelain -- .)
+          if [ -n "$cambios" ]; then
+            echo "El puente no está al día. Corre «flutter_rust_bridge_codegen generate»."
+            echo "$cambios"
+            git diff -- .
+            exit 1
+          fi
+
+  compose:
+    name: Entorno local
+    needs: cambios
+    if: needs.cambios.outputs.nivel2 == 'true' && needs.cambios.outputs.compose == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: despliegue/local/compose.yaml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Levantar
+        run: docker compose up --build --detach --wait --wait-timeout 300
+      - name: Comprobar la web y la salud
+        run: |
+          curl -fsS http://localhost:8080/ | grep -q '<div id='
+          salud=$(curl -fsS http://localhost:8080/v1/salud)
+          echo "$salud"
+          [ "$salud" = '{"estado":"en_linea","version":"0.1.0"}' ]
+      - name: Registros si algo falló
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Bajar
+        if: always()
+        run: docker compose down --volumes
+
+  ci:
+    name: ci
+    needs: [cambios, reglas, rust, web, movil, apk, puente, compose]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Ningún trabajo requerido falló
+        # Un trabajo omitido no requería correr; uno fallado o cancelado sí cuenta.
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
