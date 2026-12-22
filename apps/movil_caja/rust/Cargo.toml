@@ -1,0 +1,28 @@
+[package]
+name = "puente_movil"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+nucleo_app = { path = "../../../crates/nucleo_app" }
+
+# No hereda los lints del workspace porque el código generado usa `unsafe`.
+# Aquí `unsafe_code` es `deny` (y no `forbid`) para poder permitirlo solo en lo generado.
+# La lista de clippy debe ser la misma del Cargo.toml de la raíz.
+[lints.rust]
+unsafe_code = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+float_arithmetic = "deny"
+disallowed_types = "deny"
+disallowed_methods = "deny"

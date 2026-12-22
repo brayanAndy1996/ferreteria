@@ -1,0 +1,34 @@
+name: movil_caja
+description: "App de caja de la ferretería. Flutter dibuja; el núcleo en Rust calcula."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_rust_bridge: 2.13.0
+  material_ui: 1.14.0
+  puente_movil:
+    path: rust_builder
+
+dev_dependencies:
+  flutter_lints: 6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: fonts/Manrope_400Regular.ttf
+          weight: 400
+        - asset: fonts/Manrope_500Medium.ttf
+          weight: 500
+        - asset: fonts/Manrope_600SemiBold.ttf
+          weight: 600
+        - asset: fonts/Manrope_700Bold.ttf
+          weight: 700
