@@ -23,3 +23,15 @@ Solo tester y adversario escriben pruebas. Lo impone `.claude/hooks/limites.mjs`
 | 2026-12-22 | Montaje (spec 001) sin puerta humana propia: lo cubre la puerta 2 |
 | 2026-12-22 | El despliegue al VPS sale de la spec 001 y tendrá la suya, antes del piloto |
 | 2026-12-22 | Los mutantes empiezan con la primera spec de nivel A |
+| 2026-12-22 | El desarrollo de las specs, desde el paso 3 de la 002, se hace en una conversación aparte |
+
+## Preparar un entorno nuevo en la nube
+
+Un contenedor nuevo no trae estas herramientas. En una PC, ver `README.md`.
+
+- **Rust:** `rust-toolchain.toml` instala la versión al primer uso. Además: `cargo install --locked cargo-nextest@0.9.154`.
+- **PostgreSQL:** encender Docker (`dockerd`) y `docker run -d --name ferre-pg -e POSTGRES_PASSWORD=local -p 5432:5432 postgres:18`. Las pruebas usan `DATABASE_URL=postgres://postgres:local@localhost:5432/postgres`.
+- **Web:** `npm ci` en `apps/web`.
+- **Flutter 3.50.4:** se descarga de `storage.googleapis.com`. El APK solo se construye en el CI, porque `dl.google.com` está bloqueado.
+- **semgrep:** `pip install semgrep==1.190.0`.
+- **Rama:** partir de la que tenga el último `ESTADO.md`.

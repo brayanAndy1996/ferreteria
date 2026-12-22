@@ -3,7 +3,7 @@
 | Spec | Nivel | Estado | Tarea actual | Nota |
 | --- | --- | --- | --- | --- |
 | 001-montaje | D | hecha | — | CI en verde. Falta que el usuario pruebe en Windows |
-| 002-acceso-y-separacion | A | aprobada | Paso 3 | El arquitecto escribe el plan |
+| 002-acceso-y-separacion | A | aprobada | Paso 3, sin empezar | Sigue el plan. Leer antes `notas-para-el-plan.md` de la spec |
 
 # Backlog
 
